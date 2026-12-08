@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<main class="auth-layout">
+  <section class="brand-panel" aria-label="À propos de Taskly">
+    <a class="brand" href="{{ url_for('login') }}" aria-label="Taskly, accueil">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M7 12l3 3 7-7"/><circle cx="12" cy="12" r="9"/></svg>
+      </span>
+      <span>Taskly</span>
+    </a>
+    <div class="brand-copy">
+      <p class="eyebrow">Votre espace personnel</p>
+      <h2>Gardez vos idées<br>à portée de main.</h2>
+      <p>Une liste simple, claire et pensée pour avancer sereinement, chaque jour.</p>
+    </div>
+  </section>
+
+  <section class="auth-card" aria-labelledby="auth-title">
+    <div class="auth-heading">
+      <p class="eyebrow">{{ 'Bienvenue' if title == 'Connexion' else 'Commencer' }}</p>
+      <h1 id="auth-title">{{ title }}</h1>
+      <p>{{ 'Retrouvez votre espace personnel.' if title == 'Connexion' else 'Créez votre compte en quelques secondes.' }}</p>
+    </div>
+
+    <form method="post" class="auth-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>
+        <span>Nom d’utilisateur</span>
+        <input name="username" autocomplete="username" minlength="3" maxlength="50" placeholder="Votre nom d’utilisateur" required>
+      </label>
+      <label>
+        <span>Mot de passe</span>
+        <input name="password" type="password" autocomplete="{{ 'current-password' if title == 'Connexion' else 'new-password' }}" minlength="{{ '1' if title == 'Connexion' else '10' }}" placeholder="Votre mot de passe" required>
+      </label>
+      <button class="primary-button" type="submit">
+        {{ 'Se connecter' if title == 'Connexion' else 'Créer mon compte' }}
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+
+    <p class="auth-switch">
+      {% if title == 'Connexion' %}
+        Nouveau sur Taskly ? <a href="{{ url_for('register') }}">Créer un compte</a>
+      {% else %}
+        Déjà inscrit ? <a href="{{ url_for('login') }}">Se connecter</a>
+      {% endif %}
+    </p>
+  </section>
+</main>
+{% endblock %}

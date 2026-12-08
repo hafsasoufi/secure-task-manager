@@ -1,0 +1,6 @@
+flask
+flask-sqlalchemy
+flask-wtf
+flask-limiter
+gunicorn
+psycopg2-binary

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142c36">
+  <title>{% block title %}Mes tâches{% endblock %} · Taskly</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="shell">
+    {% for message in get_flashed_messages() %}
+      <div class="toast" role="alert">
+        <span class="toast-dot" aria-hidden="true"></span>
+        <span>{{ message }}</span>
+      </div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>
